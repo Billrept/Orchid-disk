@@ -1,0 +1,37 @@
+[package]
+name = "orbit-desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "orbit_desktop"
+
+[features]
+# The egui preview window. Off for the SwiftUI front end, which links only
+# the portable model/chart/actions code through `orbit-ffi`.
+default = ["egui-ui"]
+egui-ui = ["dep:egui", "dep:eframe", "dep:rfd"]
+
+[[bin]]
+name = "orbit-desktop"
+path = "src/main.rs"
+required-features = ["egui-ui"]
+
+[[test]]
+name = "ui"
+required-features = ["egui-ui"]
+
+[dependencies]
+orbit-core = { path = "../orbit-core" }
+egui = { version = "0.37", default-features = false, optional = true }
+eframe = { version = "0.37", default-features = false, features = ["accesskit", "default_fonts", "wgpu"], optional = true }
+rfd = { version = "0.18", default-features = false, optional = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"
+core-foundation = "0.10"
+
+[dev-dependencies]
+egui_kittest = { version = "0.37", default-features = false }

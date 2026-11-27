@@ -1,0 +1,14 @@
+[workspace]
+resolver = "3"
+members = ["orbit-core", "orbit-cli", "orbit-desktop", "orbit-ffi"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
